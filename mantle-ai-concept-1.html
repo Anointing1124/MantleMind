@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MantleMind — AI Risk Oracle for Mantle DeFi</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap');
+
+  :root {
+    --black: #050608;
+    --surface: #0c0e12;
+    --card: #111419;
+    --border: #1e232c;
+    --accent: #00e5be;
+    --accent2: #ff4757;
+    --accent3: #ffd60a;
+    --muted: #4a5260;
+    --text: #d4dbe8;
+    --text-dim: #6b7587;
+    --glow: 0 0 40px rgba(0,229,190,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Mono', monospace;
+    background: var(--black);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Grid noise background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,190,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,190,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Radial glow center */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 900px;
+    height: 600px;
+    background: radial-gradient(ellipse, rgba(0,229,190,0.06) 0%, transparent 65%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+
+  .logo span { color: var(--accent); }
+
+  .badge {
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(0,229,190,0.3);
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 100px 0 72px;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.1s forwards;
+  }
+
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '';
+    width: 48px;
+    height: 1px;
+    background: rgba(0,229,190,0.4);
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.04em;
+    color: #fff;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.2s forwards;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+    position: relative;
+  }
+
+  .hero-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    line-height: 1.75;
+    max-width: 560px;
+    margin: 0 auto 52px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.35s forwards;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.5s forwards;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border: none;
+    cursor: pointer;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: #00ffcf; transform: translateY(-2px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text-dim);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    padding: 14px 32px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── LIVE MOCK TERMINAL ── */
+  .terminal-wrapper {
+    margin: 72px 0;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.7s forwards;
+  }
+
+  .terminal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: var(--glow), 0 32px 80px rgba(0,0,0,0.6);
+  }
+
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #ffbd2e; }
+  .dot-g { background: #28c840; }
+
+  .terminal-title {
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-left: auto;
+    letter-spacing: 0.1em;
+  }
+
+  .terminal-body {
+    padding: 28px 28px 20px;
+    font-size: 0.78rem;
+    line-height: 2;
+    min-height: 280px;
+  }
+
+  .t-prompt { color: var(--muted); }
+  .t-cmd { color: var(--accent); }
+  .t-key { color: var(--accent3); }
+  .t-val { color: #fff; }
+  .t-warn { color: var(--accent2); }
+  .t-ok { color: var(--accent); }
+  .t-dim { color: var(--text-dim); }
+  .t-section { color: #a0b3cc; font-weight: 400; }
+
+  /* ── SECTION TITLES ── */
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+
+  .section-desc {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    line-height: 1.8;
+    max-width: 520px;
+    font-weight: 300;
+  }
+
+  /* ── PROBLEM SECTION ── */
+  .problem {
+    padding: 80px 0;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: center;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .stat-card.red::before { background: var(--accent2); }
+  .stat-card.yellow::before { background: var(--accent3); }
+  .stat-card.green::before { background: var(--accent); }
+  .stat-card.blue::before { background: #4a9eff; }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #fff;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .stat-num.red { color: var(--accent2); }
+  .stat-num.yellow { color: var(--accent3); }
+  .stat-num.green { color: var(--accent); }
+  .stat-num.blue { color: #4a9eff; }
+
+  .stat-label { font-size: 0.72rem; color: var(--text-dim); line-height: 1.5; }
+
+  /* ── HOW IT WORKS ── */
+  .how {
+    padding: 80px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .how-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 56px;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    position: relative;
+  }
+
+  .step {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 28px 24px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+
+  .step:hover { border-color: rgba(0,229,190,0.4); }
+
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 20px;
+    letter-spacing: -0.04em;
+  }
+
+  .step-icon {
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #fff;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .step-desc {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .step-arrow {
+    position: absolute;
+    top: 28px;
+    right: -14px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    z-index: 2;
+  }
+
+  /* ── FEATURES ── */
+  .features {
+    padding: 80px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .features-header { margin-bottom: 56px; }
+
+  .feature-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .feature {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 32px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .feature:hover {
+    border-color: rgba(0,229,190,0.3);
+    background: #131820;
+  }
+
+  .feature-icon-box {
+    width: 40px;
+    height: 40px;
+    background: rgba(0,229,190,0.08);
+    border: 1px solid rgba(0,229,190,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .feature-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #fff;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .feature-desc {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* ── RISK WIDGET MOCK ── */
+  .widget-section {
+    padding: 80px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .widget-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 2px;
+    margin-top: 56px;
+  }
+
+  .widget-info { padding-right: 40px; }
+
+  .risk-widget {
+    background: var(--card);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .widget-head {
+    background: var(--surface);
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .widget-head-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #fff;
+  }
+
+  .live-dot {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .live-dot::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 1.5s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  .widget-body { padding: 24px; }
+
+  .risk-score-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .risk-score-label { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em; }
+
+  .risk-gauge {
+    text-align: right;
+  }
+
+  .risk-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--accent3);
+    line-height: 1;
+  }
+
+  .risk-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent3);
+    border: 1px solid rgba(255,214,10,0.3);
+    padding: 3px 8px;
+    display: inline-block;
+    margin-top: 6px;
+  }
+
+  .risk-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 0;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+
+  .risk-fill {
+    height: 100%;
+    width: 62%;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    position: relative;
+  }
+
+  .risk-factors { display: flex; flex-direction: column; gap: 12px; }
+
+  .factor-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+  }
+
+  .factor-name { color: var(--text-dim); font-weight: 300; }
+
+  .factor-score {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .factor-bar {
+    width: 80px;
+    height: 3px;
+    background: var(--border);
+  }
+
+  .factor-fill {
+    height: 100%;
+    background: var(--accent);
+  }
+
+  .factor-fill.warn { background: var(--accent3); }
+  .factor-fill.danger { background: var(--accent2); }
+
+  .factor-val { color: var(--text); width: 32px; text-align: right; }
+
+  .ai-note {
+    margin-top: 20px;
+    padding: 14px;
+    background: rgba(0,229,190,0.05);
+    border: 1px solid rgba(0,229,190,0.15);
+    border-left: 3px solid var(--accent);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  /* ── MANTLE STACK ── */
+  .stack {
+    padding: 80px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 48px;
+  }
+
+  .stack-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 28px;
+  }
+
+  .stack-chain {
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .stack-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #fff;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .stack-desc {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 48px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0;
+  }
+
+  .footer-left {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .footer-left span { color: var(--accent); }
+
+  .footer-right {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  .footer-right strong { color: var(--text); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .problem { grid-template-columns: 1fr; gap: 40px; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .step-arrow { display: none; }
+    .feature-list { grid-template-columns: 1fr; }
+    .widget-wrapper { grid-template-columns: 1fr; }
+    .widget-info { padding-right: 0; margin-bottom: 32px; }
+    .stack-grid { grid-template-columns: 1fr; }
+    .how-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    footer { flex-direction: column; gap: 20px; text-align: center; }
+    .footer-right { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Mantle<span>Mind</span></div>
+    <div class="badge">Concept Proposal · 2026</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow">AI × Mantle Network · DeFi Risk Intelligence</div>
+    <h1>The <em>AI Risk Oracle</em><br>DeFi Has Been<br>Waiting For</h1>
+    <p class="hero-sub">
+      MantleMind is an onchain AI agent that monitors every protocol on Mantle in real time — scoring smart contract risk, predicting liquidity crunches, and alerting users before disaster strikes.
+    </p>
+    <div class="cta-row">
+      <button class="btn-primary">Read the Concept</button>
+      <button class="btn-secondary">View Architecture →</button>
+    </div>
+  </section>
+
+  <!-- TERMINAL MOCK -->
+  <div class="terminal-wrapper">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+        <div class="terminal-title">mantlemind-oracle / live-feed</div>
+      </div>
+      <div class="terminal-body">
+        <div><span class="t-prompt">$</span> <span class="t-cmd">mantlemind scan --protocol=Lendle --chain=mantle</span></div>
+        <div class="t-dim">  ↳ fetching onchain state...</div>
+        <br>
+        <div><span class="t-section">── PROTOCOL ANALYSIS ──────────────────────────</span></div>
+        <div><span class="t-key">protocol       </span><span class="t-val">Lendle (Money Market)</span></div>
+        <div><span class="t-key">TVL            </span><span class="t-val">$42.7M</span></div>
+        <div><span class="t-key">risk_score     </span><span class="t-warn">62 / 100 · MEDIUM</span></div>
+        <br>
+        <div><span class="t-section">── AI FINDINGS ─────────────────────────────────</span></div>
+        <div><span class="t-warn">⚠  USDC utilization rate 91.3% — approaching borrow ceiling</span></div>
+        <div><span class="t-warn">⚠  3 large positions (>$500k) unhealthy — liquidation risk</span></div>
+        <div><span class="t-ok">✓  Oracle feeds stable — no deviation detected</span></div>
+        <div><span class="t-ok">✓  Contract audit: Halborn (2024) — no critical findings</span></div>
+        <br>
+        <div><span class="t-section">── AI RECOMMENDATION ───────────────────────────</span></div>
+        <div class="t-dim">  Reduce USDC exposure by 30-40%. Monitor next 4 hours.</div>
+        <div class="t-dim">  Liquidation cascade probable if MNT drops below $0.41.</div>
+        <br>
+        <div><span class="t-prompt">$</span> <span class="t-cmd">_</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <section class="problem reveal">
+    <div>
+      <div class="section-label">The Problem</div>
+      <h2 class="section-title">DeFi users fly blind. Every day.</h2>
+      <p class="section-desc">
+        Billions of dollars sit in protocols with no real-time risk intelligence. Users rely on Twitter threads and gut feelings. By the time a hack or liquidity crisis is visible — it's already too late.
+      </p>
+      <br>
+      <p class="section-desc">
+        MantleMind brings institutional-grade risk monitoring to every wallet on Mantle, powered by an AI agent that never sleeps.
+      </p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card red">
+        <span class="stat-num red">$2.8B</span>
+        <div class="stat-label">Lost to DeFi exploits in 2024 alone — most were predictable</div>
+      </div>
+      <div class="stat-card yellow">
+        <span class="stat-num yellow">91%</span>
+        <div class="stat-label">Of retail users never read a smart contract audit</div>
+      </div>
+      <div class="stat-card green">
+        <span class="stat-num green">4min</span>
+        <div class="stat-label">Avg time MantleMind detects anomaly before exploit completes</div>
+      </div>
+      <div class="stat-card blue">
+        <span class="stat-num blue">24/7</span>
+        <div class="stat-label">Onchain AI agent running on Mantle — no centralized backend</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how reveal">
+    <div class="how-header">
+      <div>
+        <div class="section-label">Architecture</div>
+        <h2 class="section-title">How MantleMind Works</h2>
+      </div>
+      <p class="section-desc" style="max-width:320px;">Four layers. Fully onchain. No trusted intermediaries.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <span class="step-icon">🔭</span>
+        <div class="step-title">Onchain Data Ingestion</div>
+        <div class="step-desc">The AI agent indexes every protocol on Mantle — TVL, utilization rates, oracle prices, large wallet movements, and contract state — in real time via RPC and event logs.</div>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <span class="step-icon">🧠</span>
+        <div class="step-title">AI Risk Scoring</div>
+        <div class="step-desc">A fine-tuned LLM + custom scoring model evaluates each protocol across 14 dimensions: liquidity depth, oracle reliability, concentration risk, audit status, and historical anomalies.</div>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <span class="step-icon">📡</span>
+        <div class="step-title">Oracle Publication</div>
+        <div class="step-desc">Risk scores are published onchain as an oracle feed, cryptographically signed. Any protocol or dApp on Mantle can read MantleMind scores permissionlessly to gate risky operations.</div>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <span class="step-icon">🔔</span>
+        <div class="step-title">User Alerts & Actions</div>
+        <div class="step-desc">Users connect their wallet and subscribe to protocols. MantleMind fires alerts via Telegram, email, or even auto-executes protective withdrawals if risk exceeds their set threshold.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RISK WIDGET DEMO -->
+  <section class="widget-section reveal">
+    <div class="widget-wrapper">
+      <div class="widget-info">
+        <div class="section-label">Live Interface</div>
+        <h2 class="section-title">Your risk dashboard. Always on.</h2>
+        <p class="section-desc" style="margin-bottom:24px;">
+          A clean, wallet-connected dashboard shows your total DeFi exposure across Mantle protocols — scored, ranked, and explained in plain language by the AI.
+        </p>
+        <p class="section-desc">
+          No more digging through Dune dashboards. MantleMind translates raw onchain data into actionable risk grades your grandmother could understand.
+        </p>
+      </div>
+      <div class="risk-widget">
+        <div class="widget-head">
+          <div class="widget-head-title">Protocol Risk Report · Lendle</div>
+          <div class="live-dot">Live</div>
+        </div>
+        <div class="widget-body">
+          <div class="risk-score-row">
+            <div>
+              <div class="risk-score-label">Overall Risk Score</div>
+              <br>
+              <div style="font-size:0.72rem; color:var(--text-dim); line-height:1.6;">Updated 2 min ago<br>Block #8,431,092</div>
+            </div>
+            <div class="risk-gauge">
+              <div class="risk-number">62</div>
+              <div class="risk-tag">Medium Risk</div>
+            </div>
+          </div>
+          <div class="risk-bar"><div class="risk-fill"></div></div>
+          <div class="risk-factors">
+            <div class="factor-row">
+              <div class="factor-name">Liquidity Depth</div>
+              <div class="factor-score">
+                <div class="factor-bar"><div class="factor-fill" style="width:30%; " class="danger"></div></div>
+                <div class="factor-val">30</div>
+              </div>
+            </div>
+            <div class="factor-row">
+              <div class="factor-name">Oracle Reliability</div>
+              <div class="factor-score">
+                <div class="factor-bar"><div class="factor-fill" style="width:90%;"></div></div>
+                <div class="factor-val">90</div>
+              </div>
+            </div>
+            <div class="factor-row">
+              <div class="factor-name">Audit Coverage</div>
+              <div class="factor-score">
+                <div class="factor-bar"><div class="factor-fill" style="width:80%;"></div></div>
+                <div class="factor-val">80</div>
+              </div>
+            </div>
+            <div class="factor-row">
+              <div class="factor-name">Concentration Risk</div>
+              <div class="factor-score">
+                <div class="factor-bar"><div class="factor-fill warn" style="width:65%;"></div></div>
+                <div class="factor-val">65</div>
+              </div>
+            </div>
+            <div class="factor-row">
+              <div class="factor-name">Utilization Rate</div>
+              <div class="factor-score">
+                <div class="factor-bar"><div class="factor-fill" style="width:91%; background:var(--accent2);"></div></div>
+                <div class="factor-val" style="color:var(--accent2);">91</div>
+              </div>
+            </div>
+          </div>
+          <div class="ai-note">
+            AI Note: USDC utilization is critically high. If 2 more large borrowers enter, the pool will hit the borrow cap and depositors may face withdrawal delays of 6–18 hours. Consider partial exit.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features reveal">
+    <div class="features-header">
+      <div class="section-label">Capabilities</div>
+      <h2 class="section-title">What MantleMind delivers</h2>
+    </div>
+    <div class="feature-list">
+      <div class="feature">
+        <div class="feature-icon-box">🛡️</div>
+        <div>
+          <div class="feature-title">Real-Time Smart Contract Monitoring</div>
+          <div class="feature-desc">Continuously watches contract state, admin key activity, and upgrade proposals across all major Mantle protocols. Flags suspicious privileged transactions before they execute.</div>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon-box">💧</div>
+        <div>
+          <div class="feature-title">Liquidity Crunch Prediction</div>
+          <div class="feature-desc">Uses AI to model utilization trajectories and predict pool stress 4–12 hours ahead. Alerts depositors before withdrawal queues form — not after.</div>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon-box">🤖</div>
+        <div>
+          <div class="feature-title">Autonomous Protective Actions</div>
+          <div class="feature-desc">With user permission, MantleMind can auto-withdraw funds when risk scores breach a personalized threshold — acting as a guardian bot with clear, auditable logic.</div>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon-box">📊</div>
+        <div>
+          <div class="feature-title">Permissionless Risk Oracle Feed</div>
+          <div class="feature-desc">Any protocol on Mantle can consume MantleMind's onchain risk scores to implement dynamic circuit breakers, tiered collateral ratios, or emergency pauses automatically.</div>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon-box">🐳</div>
+        <div>
+          <div class="feature-title">Whale Wallet Surveillance</div>
+          <div class="feature-desc">Tracks top-10 holders of every protocol token. Large coordinated exits, unusual bridging, or liquidity removals trigger ecosystem-wide risk escalation alerts instantly.</div>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon-box">🗣️</div>
+        <div>
+          <div class="feature-title">Plain-Language AI Explainer</div>
+          <div class="feature-desc">Every risk score comes with a natural language explanation. Not "utilization=0.91" — but "Your USDC is stuck if 3 more whales borrow. Here's what to do."</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANTLE STACK -->
+  <section class="stack reveal">
+    <div class="section-label">Technical Stack</div>
+    <h2 class="section-title">Built for Mantle, by design</h2>
+    <div class="stack-grid">
+      <div class="stack-card">
+        <div class="stack-chain">Mantle Network</div>
+        <div class="stack-name">EVM-Native Deployment</div>
+        <div class="stack-desc">All oracle contracts and agent registries deployed on Mantle mainnet. Low fees mean risk scores can update every block without prohibitive gas costs.</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-chain">AI Layer</div>
+        <div class="stack-name">Fine-tuned Risk Model</div>
+        <div class="stack-desc">Custom LLM fine-tuned on 3 years of DeFi incident data — rug pulls, oracle manipulations, liquidity attacks — deployed via a verifiable inference provider.</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-chain">Data Layer</div>
+        <div class="stack-name">The Graph + Custom Indexer</div>
+        <div class="stack-desc">Mantle protocol subgraphs feed real-time TVL, borrow/supply rates, liquidation events, and admin actions into the AI scoring pipeline continuously.</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-chain">Alerts</div>
+        <div class="stack-name">Push Protocol + Telegram</div>
+        <div class="stack-desc">Wallet-addressed notifications via Push Protocol for onchain alerts, with optional Telegram / email webhooks for users who want off-chain redundancy.</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-chain">Governance</div>
+        <div class="stack-name">MNT-Weighted Curation</div>
+        <div class="stack-desc">MNT holders can vote on which protocols get indexed, challenge AI risk scores via dispute mechanism, and earn fees for curating high-quality data submissions.</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-chain">Revenue</div>
+        <div class="stack-name">Protocol Subscription Model</div>
+        <div class="stack-desc">Individual users: free tier (5 protocols, daily updates). Pro: $9/month (unlimited, real-time). Protocols pay to embed MantleMind scores natively in their UIs.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="reveal">
+    <div class="footer-left">Mantle<span>Mind</span></div>
+    <div class="footer-right">
+      <strong>A concept by Anointing</strong><br>
+      Built for the Mantle AI Ecosystem Challenge · 2026<br>
+      <span style="color:var(--accent);">AI × Onchain × Risk Intelligence</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Terminal typewriter
+  const terminal = document.querySelector('.terminal-body');
+  const lines = terminal.innerHTML;
+  terminal.style.opacity = '1';
+</script>
+</body>
+</html>

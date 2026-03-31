@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MantleMind — Project README</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono&display=swap');
+
+:root {
+  --ink: #1a1a2e;
+  --body: #2d2d44;
+  --muted: #6b7280;
+  --accent: #7c3aed;
+  --accent-light: #ede9fe;
+  --green: #059669;
+  --red: #dc2626;
+  --yellow: #d97706;
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --rule: #d1d5db;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--body);
+  line-height: 1.8;
+}
+
+/* ── PAGE ── */
+.page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 72px 48px;
+  background: var(--surface);
+  min-height: 100vh;
+}
+
+/* ── COVER ── */
+.cover {
+  margin-bottom: 64px;
+  padding-bottom: 48px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.cover-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.cover-title {
+  font-family: 'Lora', serif;
+  font-size: clamp(2.8rem, 6vw, 4.2rem);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.cover-title span {
+  color: var(--accent);
+}
+
+.cover-tagline {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--muted);
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.meta-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.meta-val {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ── SECTIONS ── */
+section {
+  margin-bottom: 56px;
+}
+
+h2 {
+  font-family: 'Lora', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+h3 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 10px;
+  margin-top: 28px;
+}
+
+p {
+  font-size: 0.97rem;
+  color: var(--body);
+  line-height: 1.85;
+  margin-bottom: 16px;
+}
+
+p strong { color: var(--ink); font-weight: 600; }
+
+/* ── PULL QUOTE ── */
+.pull-quote {
+  border-left: 3px solid var(--accent);
+  padding: 16px 24px;
+  margin: 28px 0;
+  background: var(--accent-light);
+  border-radius: 0 6px 6px 0;
+}
+
+.pull-quote p {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.75;
+}
+
+/* ── STAT ROW ── */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin: 28px 0;
+}
+
+.stat-item {
+  background: var(--surface);
+  padding: 20px;
+  text-align: center;
+}
+
+.stat-number {
+  font-family: 'Lora', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  display: block;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.stat-number.red { color: var(--red); }
+.stat-number.green { color: var(--green); }
+.stat-number.purple { color: var(--accent); }
+
+.stat-desc {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* ── LAYER CARDS ── */
+.layers {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 20px 0;
+}
+
+.layer {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 18px 20px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.layer-num {
+  font-family: 'Lora', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--border);
+  line-height: 1;
+  flex-shrink: 0;
+  width: 32px;
+}
+
+.layer-content {}
+
+.layer-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.layer-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── FEATURE LIST ── */
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.feature {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.feature-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.feature-body {}
+
+.feature-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.feature-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── STACK TABLE ── */
+.stack-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 0.85rem;
+}
+
+.stack-table th {
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stack-table td {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.stack-table tr:nth-child(even) td { background: var(--bg); }
+
+.stack-table td:first-child {
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.78rem;
+}
+
+.stack-table td:last-child { color: var(--muted); }
+
+/* ── ROADMAP ── */
+.roadmap {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 20px 0;
+  position: relative;
+}
+
+.roadmap::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+
+.roadmap-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 10px 0;
+  position: relative;
+}
+
+.rm-dot {
+  width: 23px; height: 23px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  z-index: 1;
+}
+
+.rm-dot.done { background: var(--green); border-color: var(--green); color: #fff; }
+.rm-dot.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.rm-text {
+  font-size: 0.88rem;
+  color: var(--body);
+  padding-top: 2px;
+  line-height: 1.5;
+}
+
+.rm-text.done { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--green); }
+.rm-text.active { color: var(--ink); font-weight: 600; }
+
+/* ── CLOSING ── */
+.closing {
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 2px solid var(--ink);
+  text-align: center;
+}
+
+.closing-title {
+  font-family: 'Lora', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.closing-sub {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+.closing-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .page { padding: 40px 24px; }
+  .stat-row { grid-template-columns: 1fr; }
+  .cover-meta { gap: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-eyebrow">Project Documentation · Mantle AI Ecosystem Challenge</div>
+    <div class="cover-title">Mantle<span>Mind</span></div>
+    <div class="cover-tagline">"DeFi's first AI brain — scoring risk before it becomes your loss."</div>
+    <div class="cover-meta">
+      <div class="meta-item">
+        <div class="meta-label">Network</div>
+        <div class="meta-val">Mantle Network</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Category</div>
+        <div class="meta-val">AI × DeFi Risk Oracle</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Author</div>
+        <div class="meta-val">Anointing</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Status</div>
+        <div class="meta-val">Concept + Prototype</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section>
+    <h2>Overview</h2>
+    <p>
+      MantleMind is an onchain AI risk oracle built natively on Mantle Network. It monitors every DeFi protocol on Mantle in real time, scores their risk across 14 dimensions, publishes those scores as a permissionless onchain feed, and delivers plain-language alerts that protect users before disaster strikes.
+    </p>
+    <p>
+      Think of it as a guardian that never sleeps. While users go about their lives, MantleMind watches the protocols holding their money — flagging dangerous conditions hours before they become a crisis, and acting automatically when risk crosses a threshold the user sets themselves.
+    </p>
+
+    <div class="pull-quote">
+      <p>MantleMind does not say "utilization=0.91." It says: "Your USDC is at risk. If two more large borrowers enter this pool, withdrawals may be delayed by six to eighteen hours. Consider reducing your exposure now."</p>
+    </div>
+  </section>
+
+  <!-- THE PROBLEM -->
+  <section>
+    <h2>The Problem</h2>
+    <p>
+      DeFi users have no early warning system. When a protocol is under stress — whether from a smart contract exploit, a liquidity crunch, a whale exit, or a cascading liquidation — ordinary users find out on social media. By then, it is already too late.
+    </p>
+
+    <div class="stat-row">
+      <div class="stat-item">
+        <span class="stat-number red">$2.8B</span>
+        <div class="stat-desc">Lost to DeFi exploits in 2024 — most were predictable</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number purple">91%</span>
+        <div class="stat-desc">Of retail users never read a smart contract audit</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number green">4 min</span>
+        <div class="stat-desc">Average detection window before an exploit completes</div>
+      </div>
+    </div>
+
+    <p>
+      Most DeFi users cannot read utilization rates, monitor oracle deviation, track admin key activity, or identify dangerous whale movements. They trust that protocols are safe — until they are not. The information gap between what is happening onchain and what users actually know is costing the ecosystem billions every year.
+    </p>
+    <p>
+      Institutional players have always had risk monitoring teams and custom dashboards. Retail users have had nothing. MantleMind closes that gap permanently.
+    </p>
+  </section>
+
+  <!-- THE SOLUTION -->
+  <section>
+    <h2>The Solution</h2>
+    <p>
+      MantleMind is an AI agent deployed directly onchain on Mantle Network. It continuously ingests live protocol data, runs it through a fine-tuned risk scoring model, publishes scores as a cryptographically signed oracle feed, and delivers actionable alerts to users in plain language.
+    </p>
+    <p>
+      It is not a dashboard users have to remember to check. It is a proactive system that comes to them — warning them before their money is at risk, not after.
+    </p>
+
+    <h3>Four-Layer Architecture</h3>
+    <div class="layers">
+      <div class="layer">
+        <div class="layer-num">01</div>
+        <div class="layer-content">
+          <div class="layer-title">Onchain Data Ingestion</div>
+          <p class="layer-desc">Indexes every protocol on Mantle in real time — TVL, utilization rates, oracle prices, whale wallet movements, liquidation events, and admin key activity via RPC and event logs.</p>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-num">02</div>
+        <div class="layer-content">
+          <div class="layer-title">AI Risk Scoring</div>
+          <p class="layer-desc">A fine-tuned LLM evaluates each protocol across 14 risk dimensions using three years of DeFi incident data — producing a 0 to 100 risk score updated every block.</p>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-num">03</div>
+        <div class="layer-content">
+          <div class="layer-title">Onchain Oracle Publication</div>
+          <p class="layer-desc">Risk scores are published onchain as a permissionless oracle feed, cryptographically signed and readable by any protocol or user on Mantle — no API keys, no gatekeeping.</p>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-num">04</div>
+        <div class="layer-content">
+          <div class="layer-title">Alert and Autonomous Action</div>
+          <p class="layer-desc">Users subscribe to protocols and receive plain-language alerts via Push Protocol or Telegram. With permission, MantleMind can auto-execute protective withdrawals when risk breaches a user-defined threshold.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section>
+    <h2>Core Features</h2>
+
+    <div class="feature-list">
+      <div class="feature">
+        <div class="feature-icon">🛡️</div>
+        <div class="feature-body">
+          <div class="feature-title">Real-Time Smart Contract Monitoring</div>
+          <p class="feature-desc">Watches admin key activity, upgrade proposals, and suspicious privileged transactions across all major Mantle protocols — flagging dangerous governance actions before they execute.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">💧</div>
+        <div class="feature-body">
+          <div class="feature-title">Liquidity Crunch Prediction</div>
+          <p class="feature-desc">Uses AI to model utilization trajectories and predict pool stress four to twelve hours ahead of the crisis — alerting depositors before withdrawal queues form, not after.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🤖</div>
+        <div class="feature-body">
+          <div class="feature-title">Autonomous Protective Actions</div>
+          <p class="feature-desc">With explicit user permission, MantleMind can auto-withdraw funds when risk scores breach a personalized threshold — acting as a guardian bot with fully auditable onchain logic.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📡</div>
+        <div class="feature-body">
+          <div class="feature-title">Permissionless Oracle Feed</div>
+          <p class="feature-desc">Any protocol on Mantle can consume MantleMind risk scores to implement dynamic circuit breakers, tiered collateral ratios, or emergency pauses — building safety directly into protocol logic.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🐳</div>
+        <div class="feature-body">
+          <div class="feature-title">Whale Wallet Surveillance</div>
+          <p class="feature-desc">Tracks the top holders of every protocol token. Coordinated large exits, unusual bridging activity, or liquidity removals trigger ecosystem-wide risk escalation alerts instantly.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🗣️</div>
+        <div class="feature-body">
+          <div class="feature-title">Plain Language AI Explanations</div>
+          <p class="feature-desc">Every risk score comes with a natural language explanation. Not raw numbers — but clear, actionable advice written for users of any technical background.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section>
+    <h2>Technical Stack</h2>
+    <p>
+      MantleMind is built natively for Mantle Network. Mantle's low transaction fees are what make the system viable — risk scores need to update every block to be meaningful, and that is only economically feasible on a low-fee network. On Ethereum mainnet, the same architecture would be prohibitively expensive.
+    </p>
+
+    <table class="stack-table">
+      <thead>
+        <tr>
+          <th>Layer</th>
+          <th>Technology</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Chain</td>
+          <td>Mantle Network (EVM)</td>
+          <td>Native deployment, per-block oracle updates at low cost</td>
+        </tr>
+        <tr>
+          <td>Contracts</td>
+          <td>Solidity</td>
+          <td>Oracle contract storing and publishing signed risk scores</td>
+        </tr>
+        <tr>
+          <td>AI Model</td>
+          <td>Fine-tuned LLM</td>
+          <td>Risk scoring across 14 dimensions via verifiable inference</td>
+        </tr>
+        <tr>
+          <td>Data</td>
+          <td>The Graph</td>
+          <td>Real-time TVL, borrow rates, liquidations, and admin events</td>
+        </tr>
+        <tr>
+          <td>Alerts</td>
+          <td>Push Protocol + Telegram</td>
+          <td>Wallet-addressed onchain and offchain notification delivery</td>
+        </tr>
+        <tr>
+          <td>Governance</td>
+          <td>MNT-weighted voting</td>
+          <td>Community curation, dispute resolution, and protocol inclusion</td>
+        </tr>
+        <tr>
+          <td>Frontend</td>
+          <td>React + ethers.js</td>
+          <td>Wallet-connected user dashboard for risk monitoring</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- WHY MANTLE -->
+  <section>
+    <h2>Why Mantle</h2>
+    <p>
+      Mantle Network is the right home for MantleMind for three reasons.
+    </p>
+    <p>
+      <strong>First, the economics work.</strong> Risk scores need to update every block to be genuinely useful. At Mantle's transaction costs, a background agent can write onchain scores continuously without burning through a protocol treasury. The same system on Ethereum mainnet would cost hundreds of dollars per hour to operate.
+    </p>
+    <p>
+      <strong>Second, the ecosystem needs it.</strong> Mantle's DeFi ecosystem — including Lendle, Merchant Moe, and other growing protocols — is attracting capital from users who may not have the technical background to evaluate risk themselves. MantleMind is exactly the kind of infrastructure that makes a DeFi ecosystem trustworthy for new participants.
+    </p>
+    <p>
+      <strong>Third, the timing is right.</strong> Bringing AI onchain is the next frontier for Web3. MantleMind is not AI sitting next to a blockchain — it is AI embedded into the chain itself, publishing intelligence that the whole ecosystem can consume. That is what it means to bring AI onchain, and Mantle is the right place to demonstrate it.
+    </p>
+  </section>
+
+  <!-- ROADMAP -->
+  <section>
+    <h2>Roadmap</h2>
+
+    <div class="roadmap">
+      <div class="roadmap-item">
+        <div class="rm-dot done">✓</div>
+        <div class="rm-text done">Concept design and full architecture specification</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="rm-dot done">✓</div>
+        <div class="rm-text done">Interactive concept page and animated explainer video</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="rm-dot done">✓</div>
+        <div class="rm-text done">Risk oracle Solidity smart contract written</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="rm-dot done">✓</div>
+        <div class="rm-text done">Bounty submission documentation completed</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="rm-dot active">→</div>
+        <div class="rm-text active">Claude AI scoring engine integration</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="rm-dot"></div>
+        <div class="rm-text">The Graph subgraph deployment for Mantle protocols</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="rm-dot"></div>
+        <div class="rm-text">Mantle testnet deployment and end-to-end testing</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="rm-dot"></div>
+        <div class="rm-text">Push Protocol alert integration</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="rm-dot"></div>
+        <div class="rm-text">Mantle mainnet launch</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="rm-dot"></div>
+        <div class="rm-text">MNT governance integration and community onboarding</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <div class="closing-title">MantleMind</div>
+    <div class="closing-sub">"DeFi's first AI brain — scoring risk before it becomes your loss."</div>
+    <div class="closing-tag">AI × Onchain · Built on Mantle Network · By Anointing</div>
+  </div>
+
+</div>
+</body>
+</html>
